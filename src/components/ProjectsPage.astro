@@ -23,16 +23,14 @@ const filters = (['all', 'software', 'research', 'visualization', 'tool', 'notes
   .filter((f) => f.count > 0);
 ---
 
-<BaseLayout lang={lang} title={`${labels.title} ${labels.em}`} description={labels.subtitle}>
+<BaseLayout lang={lang} title={labels.title} description={labels.subtitle}>
   <PageHeader
-    kicker={labels.kicker}
     title={labels.title}
-    titleEm={labels.em}
     lede={labels.subtitle}
     meta={`${projects.length} ${labels.entries}`}
   />
 
-  <div class="mt-14 flex flex-wrap gap-x-7 gap-y-2 border-b border-ink pb-3" role="group">
+  <div class="my-6 flex flex-wrap gap-2" role="group">
     {filters.map((f, idx) => (
       <button
         type="button"
@@ -46,8 +44,8 @@ const filters = (['all', 'software', 'research', 'visualization', 'tool', 'notes
     ))}
   </div>
 
-  <ol>
-    {projects.map((project, idx) => <ProjectCard entry={project} lang={lang} index={idx} />)}
+  <ol class="space-y-4">
+    {projects.map(project => <ProjectCard entry={project} lang={lang} />)}
   </ol>
 
   <p class="mt-16 text-center text-ink-3 italic" data-proj-empty hidden>{labels.empty}</p>

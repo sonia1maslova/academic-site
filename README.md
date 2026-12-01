@@ -8,7 +8,7 @@ A minimalist, bilingual (**English / 中文**) academic homepage built with **As
 ## Features
 
 - **Bilingual routes**: English at `/` and Chinese at `/zh/`, with 1-click locale switching that preserves your current page.
-- **Minimalist editorial design**: Academic serif display typography, clean sans-serif reading body, light/dark mode toggle, and print-ready CV layout.
+- **Academic design**: Inter typography with system Chinese fonts, light and dark themes, a draggable research timeline, and a print-ready CV.
 - **Markdown-first content management**: Add publications, research projects, or notes by creating `.md` files with YAML frontmatter.
 - **Interactive academic utilities**: Publication category filtering, expandable abstracts, 1-click BibTeX copy, and project category filtering.
 - **Zero-touch GitHub Pages CI/CD**: Every push to `main` automatically runs `astro check && astro build` and deploys via `.github/workflows/deploy.yml`.

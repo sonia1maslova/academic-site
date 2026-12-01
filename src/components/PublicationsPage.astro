@@ -24,16 +24,14 @@ const filters = (['all', 'journal', 'preprint', 'conference'] as const).map((key
 }));
 ---
 
-<BaseLayout lang={lang} title={`${labels.title} ${labels.em}`} description={labels.subtitle}>
+<BaseLayout lang={lang} title={labels.title} description={labels.subtitle}>
   <PageHeader
-    kicker={labels.kicker}
     title={labels.title}
-    titleEm={labels.em}
     lede={labels.subtitle}
     meta={`${publications.length} ${labels.entries}`}
   />
 
-  <div class="mt-14 flex flex-wrap gap-x-7 gap-y-2 border-b border-rule pb-3" role="group">
+  <div class="my-6 flex flex-wrap gap-2" role="group">
     {filters.map((f, idx) => (
       <button
         type="button"
@@ -48,13 +46,13 @@ const filters = (['all', 'journal', 'preprint', 'conference'] as const).map((key
   </div>
 
   {years.map((year) => (
-    <section class="mt-14 grid grid-cols-12 gap-x-8 border-t border-ink pt-5" data-year-group>
-      <div class="col-span-12 md:col-span-3">
-        <p class="display text-[clamp(3.2rem,6.5vw,5.4rem)] leading-[0.85] text-ink italic md:sticky md:top-24">
+    <section class="mt-8 grid gap-4 md:grid-cols-[80px_1fr]" data-year-group>
+      <div>
+        <h2 class="text-xl md:sticky md:top-20">
           {year}
-        </p>
+        </h2>
       </div>
-      <div class="col-span-12 md:col-span-9">
+      <div class="space-y-4 min-w-0">
         {publications
           .filter((p) => p.data.year === year)
           .map((pub) => <PublicationCard entry={pub} lang={lang} />)}

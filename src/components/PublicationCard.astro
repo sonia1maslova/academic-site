@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Icons from './Icons.astro';
 import { profile } from '../data/profile';
 import { ui } from '../i18n/ui';
 import type { Locale } from '../utils/paths';
@@ -31,7 +32,7 @@ const links: LinkItem[] = candidates
   .map(([label, href]) => ({ label, href }));
 ---
 
-<article class="pub-item border-b border-rule py-7" data-pub-type={data.type}>
+<article class="pub-item card" data-pub-type={data.type}>
   <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
     <p class="eyebrow">
       <span class="text-accent">{typeLabel}</span> · {data.year}
@@ -55,44 +56,44 @@ const links: LinkItem[] = candidates
       </>
     ))}
   </p>
-  <p class="mt-1 text-[15.5px] text-ink-3 italic">{data.venue}</p>
+  <p class="mt-1 text-[15.5px] text-ink-3">{data.venue}</p>
 
-  <div class="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+  <div class="mt-5 flex flex-wrap gap-2">
     {abstractText && (
-      <button type="button" class="btn-text" data-pub-toggle data-target={`abs-${safeId}`} aria-expanded="false">
-        {labels.actions.abstract} <span class="pub-sign" aria-hidden="true"></span>
+      <button type="button" class="btn" data-pub-toggle data-target={`abs-${safeId}`} aria-expanded="false">
+        <Icons name="file"/>{labels.actions.abstract} <span class="pub-sign" aria-hidden="true"></span>
       </button>
     )}
     {data.bibtex && (
-      <button type="button" class="btn-text" data-pub-toggle data-target={`bib-${safeId}`} aria-expanded="false">
-        {labels.actions.bibtex} <span class="pub-sign" aria-hidden="true"></span>
+      <button type="button" class="btn" data-pub-toggle data-target={`bib-${safeId}`} aria-expanded="false">
+        <Icons name="code"/>{labels.actions.bibtex} <span class="pub-sign" aria-hidden="true"></span>
       </button>
     )}
     {links.map((l) => (
-      <a href={l.href} target="_blank" rel="noopener noreferrer" class="btn-text">
-        {l.label} <span aria-hidden="true">↗</span>
+      <a href={l.href} target="_blank" rel="noopener noreferrer" class="btn">
+        <Icons name="external"/>{l.label}
       </a>
     ))}
   </div>
 
   {abstractText && (
-    <div id={`abs-${safeId}`} hidden class="mt-6 border-l-2 border-accent pl-5">
-      <p class="text-[1.02rem] leading-relaxed text-ink-2 italic">{abstractText}</p>
+    <div id={`abs-${safeId}`} hidden class="panel mt-4">
+      <p class="text-[1.02rem] leading-relaxed text-ink-2">{abstractText}</p>
     </div>
   )}
 
   {data.bibtex && (
-    <div id={`bib-${safeId}`} hidden class="mt-6 border border-rule bg-paper-2 p-4" data-bib-panel>
+    <div id={`bib-${safeId}`} hidden class="panel mt-4" data-bib-panel>
       <div class="mb-3 flex items-center justify-between">
         <span class="eyebrow">BibTeX</span>
         <button
           type="button"
-          class="btn-text"
+          class="btn"
           data-bib-copy
           data-copy={labels.actions.copy}
           data-copied={labels.actions.copied}
         >
-          <span data-label>{labels.actions.copy}</span>
+          <Icons name="copy"/><span data-label>{labels.actions.copy}</span>
         </button>
       </div>
       <pre class="overflow-x-auto font-mono text-[12px] leading-relaxed text-ink"><code>{data.bibtex.trim()}</code></pre>

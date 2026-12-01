@@ -16,18 +16,12 @@ const years = timelineNodes.map((n) => n.year);
 const span = `${Math.min(...years)} — ${Math.max(...years)}`;
 ---
 
-<BaseLayout lang={lang} title={`${labels.title} ${labels.em}`} description={labels.subtitle}>
+<BaseLayout lang={lang} title={labels.title} description={labels.subtitle}>
   <PageHeader
-    kicker={labels.kicker}
     title={labels.title}
-    titleEm={labels.em}
     lede={labels.subtitle}
     meta={`${span} · ${timelineNodes.length} ${labels.entries}`}
   />
 
-  <section class="band band-ink mt-14 py-12 md:mt-20 md:py-16">
-    <div class="wrap">
-      <InteractiveTimeline lang={lang} compact={false} />
-    </div>
-  </section>
+  <section class="mt-6"><InteractiveTimeline lang={lang} compact={false}/></section>
 </BaseLayout>
