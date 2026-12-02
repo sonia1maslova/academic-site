@@ -19,6 +19,7 @@ export const ui = {
       projects: 'Projects',
       experience: 'CV',
       notes: 'Notes',
+      labs: 'Labs',
     },
     actions: {
       viewAll: 'View all',
@@ -48,6 +49,11 @@ export const ui = {
     },
     home: {
       interests: 'Research Interests',
+      labsTitle: 'Interactive Labs',
+      labsSubtitle: 'Explore five research methods through hands-on experiments.',
+      openLabsHub: 'Open Labs Atlas',
+      labsHubCardTitle: 'Open Full Labs Atlas',
+      labsHubCardDesc: 'Browse the collection and its source code.',
       works: 'Featured Projects',
       pubs: 'Selected Publications',
       notes: 'Recent Research Notes',
@@ -141,6 +147,7 @@ export const ui = {
       projects: '开源项目',
       experience: '个人履历',
       notes: '科研笔记',
+      labs: '交互实验室',
     },
     actions: {
       viewAll: '查看全部',
@@ -170,6 +177,11 @@ export const ui = {
     },
     home: {
       interests: '研究方向',
+      labsTitle: '交互式科研实验室',
+      labsSubtitle: '通过五组交互实验，探索数学、统计与神经信号分析方法。',
+      openLabsHub: '进入总展厅',
+      labsHubCardTitle: '全部实验室总览与源码',
+      labsHubCardDesc: '按主题浏览实验，也可查看实现代码。',
       works: '开源与科研项目',
       pubs: '代表论文',
       notes: '近期科研笔记',

@@ -1,6 +1,7 @@
 ---
 import Icons from './Icons.astro';
 import { profile } from '../data/profile';
+import { interactiveLabsHub } from '../data/interactiveLabs';
 import { ui } from '../i18n/ui';
 import {
   getAlternateLocalePath,
@@ -32,19 +33,22 @@ const navItems = [
 <header class="site-head sticky top-0 z-40 border-b border-rule backdrop-blur-md">
   <div class="wrap flex h-16 items-center justify-between gap-2">
     <a class="brand" href={localePath(lang)}><span>YD</span>{profile.name.en}</a>
-    <nav class="hidden items-center md:flex" aria-label={lang === 'en' ? 'Main navigation' : '主导航'}>
+    <nav class="hidden items-center lg:flex" aria-label={lang === 'en' ? 'Main navigation' : '主导航'}>
       {navItems.map(item => <a class="nav-link" href={item.href} aria-current={isActiveRoute(Astro.url.pathname,item.href) ? 'page' : undefined}>{item.label}</a>)}
+      <a class="nav-link inline-flex items-center gap-1" href={interactiveLabsHub.hubUrl}>{labels.nav.labs}<Icons name="external" class="size-3 opacity-60"/></a>
     </nav>
     <div class="flex items-center gap-2">
       <div class="segments">{(['en','zh'] as const).map(l => l === lang
         ? <span aria-current="true">{l === 'en' ? 'EN' : '中'}</span>
         : <a href={switchHref} hreflang={l} aria-label={l === 'en' ? 'English' : '中文'}>{l === 'en' ? 'EN' : '中'}</a>)}</div>
       <button class="icon-btn" id="theme-toggle" aria-label={labels.actions.switchTheme}><Icons name="moon" class="size-4 dark:hidden"/><Icons name="sun" class="hidden size-4 dark:block"/></button>
-      <button class="icon-btn md:hidden!" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label={labels.actions.menu}><Icons name="menu"/></button>
+      <button class="icon-btn lg:hidden!" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label={labels.actions.menu}><Icons name="menu"/></button>
     </div>
   </div>
-  <nav id="mobile-nav" class="hidden md:hidden border-t border-rule bg-surface">
-    <div class="wrap py-2">{navItems.map(item => <a class="nav-link block min-h-11" href={item.href} aria-current={isActiveRoute(Astro.url.pathname,item.href) ? 'page' : undefined}>{item.label}</a>)}</div>
+  <nav id="mobile-nav" class="hidden lg:hidden border-t border-rule bg-surface">
+    <div class="wrap py-2">{navItems.map(item => <a class="nav-link block min-h-11" href={item.href} aria-current={isActiveRoute(Astro.url.pathname,item.href) ? 'page' : undefined}>{item.label}</a>)}
+      <a class="nav-link inline-flex min-h-11 items-center gap-1" href={interactiveLabsHub.hubUrl}>{labels.nav.labs}<Icons name="external" class="size-3 opacity-60"/></a>
+    </div>
   </nav>
 </header>
 

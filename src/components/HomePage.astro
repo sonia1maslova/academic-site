@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile';
+import { interactiveLabs, interactiveLabsHub } from '../data/interactiveLabs';
 import { t, ui } from '../i18n/ui';
 import { localePath, withBase, type Locale } from '../utils/paths';
 import InteractiveTimeline from './InteractiveTimeline.astro';
@@ -43,6 +44,7 @@ const cvHref = profile.cvPdfPath ? withBase(profile.cvPdfPath) : localePath(lang
           <a class="btn primary" href={`https://github.com/${profile.githubUsername}`}><Icons name="github"/>GitHub</a>
           <a class="btn" href={`mailto:${profile.email}`}><Icons name="mail"/>{labels.actions.contactEmail}</a>
           <a class="btn" href={cvHref}><Icons name="file"/>{labels.actions.downloadCv}</a>
+          <a class="btn" href={interactiveLabsHub.hubUrl}><Icons name="external"/>{labels.nav.labs}</a>
           {profile.googleScholarUrl && <a class="btn" href={profile.googleScholarUrl}>Google Scholar</a>}
           {profile.orcidUrl && <a class="btn" href={profile.orcidUrl}>ORCID</a>}
         </div>
@@ -56,6 +58,29 @@ const cvHref = profile.cvPdfPath ? withBase(profile.cvPdfPath) : localePath(lang
     <section><h2>{h.interests}</h2><div class="card-grid">{profile.researchInterests.map(item=><article class="card interest"><h3>{t(item.title,lang)}</h3><p>{t(item.description,lang)}</p></article>)}</div></section>
     <section><div class="section-head"><h2>{labels.timeline.title}</h2><a class="btn" href={localePath(lang,'timeline')}>{h.fullTimeline} →</a></div>
       <p class="mb-5 text-ink-2">{labels.timeline.subtitle}</p><InteractiveTimeline lang={lang} compact={true}/></section>
+    <section aria-labelledby="labs-title">
+      <div class="section-head">
+        <h2 id="labs-title">{h.labsTitle}</h2>
+        <a class="btn" href={interactiveLabsHub.hubUrl}>{h.openLabsHub} →</a>
+      </div>
+      <p class="mb-5 text-ink-2">{h.labsSubtitle}</p>
+      <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        {interactiveLabs.map(lab => (
+          <a class="card lab-card" href={lab.href}>
+            <span class="flex items-center justify-between">
+              <span class="lab-number">{lab.number}</span>
+              <span class="text-ink-2" aria-hidden="true">↗</span>
+            </span>
+            <h3>{t(lab.title, lang)}</h3>
+            <p>{t(lab.description, lang)}</p>
+          </a>
+        ))}
+        <a class="card lab-card lab-hub" href={interactiveLabsHub.hubUrl}>
+          <h3>{h.labsHubCardTitle} <span aria-hidden="true">→</span></h3>
+          <p>{h.labsHubCardDesc}</p>
+        </a>
+      </div>
+    </section>
     <section><div class="section-head"><h2>{h.works}</h2><a class="btn" href={localePath(lang,'projects')}>{labels.actions.viewAll} ({allProjects.length}) →</a></div>
       <ul class="card-grid">{featuredProjects.map(project=><ProjectCard entry={project} lang={lang} compact={true}/>)}</ul></section>
     <section><div class="section-head"><h2>{h.pubs}</h2><a class="btn" href={localePath(lang,'publications')}>{labels.actions.viewAll} →</a></div>

@@ -316,6 +316,37 @@
 .card {
   padding: 20px;
 }
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lab-number {
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font: 12px/1.7 var(--font-mono);
+}
+.lab-card p {
+  margin-top: auto;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.lab-hub {
+  justify-content: center;
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  color: var(--accent);
+  border-color: var(--border-strong);
+}
+.lab-hub p {
+  margin-top: 0;
+}
+.lab-card:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
 .interest {
   position: relative;
 }
